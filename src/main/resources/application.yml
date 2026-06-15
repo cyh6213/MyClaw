@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: claw
+  main:
+    banner-mode: off
+
+  # H2 数据库配置
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    url: jdbc:h2:mem:clawdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+# SiliconFlow 配置（兼容 OpenAI 格式）
+openai:
+  api:
+    url: https://api.siliconflow.cn/v1
+    key: ${SILICONFLOW_API_KEY:sk-giocsauzuzfqwnvwxdjiyqrrgikqpzrhpzpgtxpfxylbogme}
+    model: deepseek-ai/DeepSeek-V4-Flash
+    timeout: 30000
+
+# Hindsight 长期记忆配置
+hindsight:
+  api:
+    url: http://localhost:8888
+    bank-id: claw
+
+# 日志：只显示 WARN 以上，隐藏 Spring 启动噪音
+logging:
+  level:
+    root: WARN
+    com.claw: INFO
